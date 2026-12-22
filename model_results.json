@@ -1,0 +1,148 @@
+{
+  "dataset": "SiPaKMeD (Plissiti et al., ICIP 2018), official download https://www.cs.uoi.gr/~marina/sipakmed.html (per-class .7z archives from cs.uoi.gr/~marina/SIPAKMED/, CROPPED isolated-cell BMP images extracted)",
+  "total_images": 4049,
+  "class_counts": {
+    "Dyskeratotic": 813,
+    "Koilocytotic": 825,
+    "Metaplastic": 793,
+    "Parabasal": 787,
+    "Superficial-Intermediate": 831
+  },
+  "split": {
+    "train": 2833,
+    "val": 608,
+    "test": 608,
+    "method": "stratified per class, 70/15/15, seed 42"
+  },
+  "input_size": 128,
+  "model": "MobileNetV2 (ImageNet pretrained), frozen backbone, classifier head (dropout + linear) trained on cached backbone features. A 3-epoch fine-tune of the last backbone block was tried and reached best validation accuracy 0.8832, below the head-only 0.9293, so it was NOT kept.",
+  "validation_accuracy_5class": 0.9293,
+  "finetune_best_validation_accuracy_5class": 0.8832,
+  "test_accuracy_5class": 0.9128,
+  "test_accuracy_3class": 0.9309,
+  "per_class_5": {
+    "Dyskeratotic": {
+      "precision": 0.9664,
+      "recall": 0.9426,
+      "f1": 0.9544,
+      "support": 122
+    },
+    "Koilocytotic": {
+      "precision": 0.84,
+      "recall": 0.8468,
+      "f1": 0.8434,
+      "support": 124
+    },
+    "Metaplastic": {
+      "precision": 0.9083,
+      "recall": 0.8319,
+      "f1": 0.8684,
+      "support": 119
+    },
+    "Parabasal": {
+      "precision": 0.9206,
+      "recall": 0.9831,
+      "f1": 0.9508,
+      "support": 118
+    },
+    "Superficial-Intermediate": {
+      "precision": 0.9302,
+      "recall": 0.96,
+      "f1": 0.9449,
+      "support": 125
+    }
+  },
+  "per_class_3": {
+    "Normal": {
+      "precision": 0.9333,
+      "recall": 0.9794,
+      "f1": 0.9558,
+      "support": 243
+    },
+    "Benign": {
+      "precision": 0.9083,
+      "recall": 0.8319,
+      "f1": 0.8684,
+      "support": 119
+    },
+    "Abnormal": {
+      "precision": 0.9385,
+      "recall": 0.9309,
+      "f1": 0.9347,
+      "support": 246
+    }
+  },
+  "abnormal_sensitivity_3class": 0.9309,
+  "abnormal_precision_3class": 0.9385,
+  "confusion_matrix_5class_rows_true_cols_pred": [
+    [
+      115,
+      7,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      105,
+      8,
+      5,
+      4
+    ],
+    [
+      1,
+      11,
+      99,
+      4,
+      4
+    ],
+    [
+      1,
+      0,
+      0,
+      116,
+      1
+    ],
+    [
+      0,
+      2,
+      2,
+      1,
+      120
+    ]
+  ],
+  "confusion_matrix_3class_rows_true_cols_pred": [
+    [
+      238,
+      2,
+      3
+    ],
+    [
+      8,
+      99,
+      12
+    ],
+    [
+      9,
+      8,
+      229
+    ]
+  ],
+  "class_order_5": [
+    "Dyskeratotic",
+    "Koilocytotic",
+    "Metaplastic",
+    "Parabasal",
+    "Superficial-Intermediate"
+  ],
+  "class_order_3": [
+    "Normal",
+    "Benign",
+    "Abnormal"
+  ],
+  "model_size_mb": 8.74,
+  "cpu_inference_ms_per_image": 41.8,
+  "hardware": "CPU only (shared cloud VM, ~1.5 CPUs, no GPU)",
+  "total_training_seconds": 668,
+  "note": "Metrics regenerated from the saved final model (cervixassist_mobilenetv2.pt) after the original run crashed in the timing step; test predictions are from the same held-out test split (seed 42)."
+}

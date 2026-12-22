@@ -1,0 +1,12 @@
+# CervixAssist-BD web app requirements
+# Tested with: streamlit 1.68.0, torch 2.15.0+cpu, torchvision 0.29.2+cpu,
+# pillow 13.0.0, numpy 2.5.4 (Python 3.12, CPU only)
+#
+# For a CPU-only install of PyTorch, you can instead use:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+streamlit>=1.68.0
+pandas>=2.0
+torch>=2.15.0
+torchvision>=0.29.2
+pillow>=13.0.0
+numpy>=2.5.4

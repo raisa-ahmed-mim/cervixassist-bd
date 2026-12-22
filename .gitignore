@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Pilot / feedback data — created locally by the app, NEVER commit these
+pilot_cases.csv
+feedback.csv
+
+# Dataset (SiPaKMeD is not ours to redistribute — do not commit it)
+data/
+samples/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Streamlit
+.streamlit/secrets.toml
